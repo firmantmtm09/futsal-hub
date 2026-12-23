@@ -99,7 +99,7 @@ export default function Home() {
 
   // State Sesi Latihan
   const [sessions, setSessions] = useState<TrainingSession[]>([]);
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState('');
   const [focus, setFocus] = useState('Conditioning & RSA');
   const [durationMinutes, setDurationMinutes] = useState('90');
   const [notes, setNotes] = useState('');
@@ -108,7 +108,7 @@ export default function Home() {
   // State Turnamen
   const [tournaments, setTournaments] = useState<Tournament[]>([]);
   const [tourName, setTourName] = useState('');
-  const [tourDate, setTourDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [tourDate, setTourDate] = useState('');
   const [tourLocation, setTourLocation] = useState('');
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [loadingTournaments, setLoadingTournaments] = useState(true);
@@ -119,7 +119,7 @@ export default function Home() {
   const [matchTournamentId, setMatchTournamentId] = useState<number>(0);
   const [opponent, setOpponent] = useState('');
   const [score, setScore] = useState('');
-  const [matchDate, setMatchDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [matchDate, setMatchDate] = useState('');
   const [matchNotes, setMatchNotes] = useState('');
   const [draftStats, setDraftStats] = useState<Record<number, PlayerMatchStat>>({});
 
@@ -170,6 +170,11 @@ export default function Home() {
   }
 
   useEffect(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    setDate((prev) => prev || today);
+    setTourDate((prev) => prev || today);
+    setMatchDate((prev) => prev || today);
+
     fetchPlayers();
     fetchSessions();
     fetchTournaments();
