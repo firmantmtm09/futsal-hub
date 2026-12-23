@@ -7,11 +7,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-// CORS: izinkan semua origin dulu supaya frontend Vercel bisa akses API
+var allowedOrigins = new[]
+{
+    "https://futsal-hub-three.vercel.app",
+    "http://localhost:3000"
+};
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
-        policy.AllowAnyOrigin()
+        policy.WithOrigins(allowedOrigins)
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
