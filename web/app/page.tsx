@@ -50,10 +50,13 @@ type MatchReport = {
   stats: PlayerMatchStat[];
 };
 
-const PLAYERS_API = 'http://localhost:5260/api/Players';
-const SESSIONS_API = 'http://localhost:5260/api/TrainingSessions';
-const TOURNAMENTS_API = 'http://localhost:5260/api/Tournaments';
-const MATCHES_API = 'http://localhost:5260/api/MatchReports';
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL ?? 'https://futsal-hub-production.up.railway.app';
+
+const PLAYERS_API = `${API_BASE}/api/Players`;
+const SESSIONS_API = `${API_BASE}/api/TrainingSessions`;
+const TOURNAMENTS_API = `${API_BASE}/api/Tournaments`;
+const MATCHES_API = `${API_BASE}/api/MatchReports`;
 
 const statusBadge: Record<string, string> = {
   Fit: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30',
@@ -376,7 +379,7 @@ export default function Home() {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                Dellascho Futsal Hub • API :5260
+                Dellascho Futsal Hub • API Online
               </div>
               <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
                 Panel Pelatih &amp; Operasional Tim
