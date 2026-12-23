@@ -16,8 +16,15 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
+var sqlitePath = Environment.GetEnvironmentVariable("SQLITE_PATH") ?? "dellascho.db";
+var sqliteDir = Path.GetDirectoryName(sqlitePath);
+if (!string.IsNullOrWhiteSpace(sqliteDir))
+{
+    Directory.CreateDirectory(sqliteDir);
+}
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite("Data Source=dellascho.db"));
+    options.UseSqlite($"Data Source={sqlitePath}"));
 
 var app = builder.Build();
 
@@ -30,6 +37,9 @@ if (app.Environment.IsDevelopment())
 app.UseCors("AllowFrontend");
 app.UseAuthorization();
 app.MapControllers();
+
+// Health check endpoint untuk Railway
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 // Auto-migrate database SQLite saat server pertama kali nyala
 using (var scope = app.Services.CreateScope())
